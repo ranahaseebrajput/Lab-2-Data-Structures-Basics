@@ -1,0 +1,38 @@
+#include<iostream>
+using namespace std;
+
+struct Node{
+    int data;
+    Node* next;
+};
+// insert new node at begining
+void insertAtHead(Node*& head, int val){
+    Node* n = new Node{val , head};
+    head = n;
+}
+// delete first node
+void deleteHead(Node*& head){
+if(!head)return; //empty list check
+Node* temp = head; // store old head
+head= head->next; // move head
+delete temp; // free old head
+ }
+
+// print list
+void printList(Node* head){
+    cout<<"list:";
+    for(Node* cur = head;cur; cur = cur ->next)
+    cout<< cur->data <<" ";
+    cout<< endl;
+ }
+ int main(){
+    Node* head = NULL; 
+    insertAtHead( head, 30); //list : 30
+      insertAtHead( head, 20); //list 20--> 30
+        insertAtHead( head, 10); //list 10->20->30
+printList(head);
+
+deleteHead(head); //remove 10
+printList(head);
+return 0;
+ }
